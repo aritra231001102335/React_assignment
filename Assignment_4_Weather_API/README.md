@@ -14,8 +14,9 @@ Create an ignored `.env.local` file in this directory with:
 OPENWEATHER_API_KEY=your_openweathermap_api_key_here
 ```
 
-Run the app through Vercel's local development server so the serverless function is available:
+Run the app with Vite. Its development server provides `/api/weather` and
+forwards requests to OpenWeather without exposing the key to browser code:
 
 ```sh
-npx vercel dev
+npm run dev
 ```

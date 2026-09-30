@@ -1,4 +1,14 @@
-export default async function handler(request, response) {
+/**
+ * @param {{ method?: string, query: { city?: unknown } }} request
+ * @param {{ setHeader(name: string, value: string): void, status(code: number): { json(body: unknown): unknown } }} response
+ */
+export default async function handler(
+  request,
+  response,
+  apiKey = process.env.OPENWEATHER_API_KEY ||
+    process.env.VITE_OPENWEATHER_API_KEY ||
+    process.env.VITE_API_KEY,
+) {
   if (request.method !== "GET") {
     response.setHeader("Allow", "GET");
     return response.status(405).json({ message: "Method not allowed." });
@@ -10,7 +20,6 @@ export default async function handler(request, response) {
     return response.status(400).json({ message: "Enter a valid city name." });
   }
 
-  const apiKey = process.env.VITE_API_KEY;
   if (!apiKey) {
     return response
       .status(503)
