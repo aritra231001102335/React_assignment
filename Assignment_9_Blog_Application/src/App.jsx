@@ -13,6 +13,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(null);
   const [editing, setEditing] = useState(null);
+  const [editorOpen, setEditorOpen] = useState(false);
   const [form, setForm] = useState(emptyPost);
 
   async function loadBlogs() {
@@ -40,6 +41,12 @@ export default function App() {
   function openEditor(blog = null) {
     setEditing(blog);
     setForm(blog ? { ...blog } : emptyPost);
+    setEditorOpen(true);
+  }
+
+  function closeEditor() {
+    setEditorOpen(false);
+    setEditing(null);
   }
 
   async function savePost(event) {
@@ -57,7 +64,7 @@ export default function App() {
         const { data } = await axios.post(API, { ...form, createdAt: new Date().toISOString() });
         setBlogs((items) => [data, ...items]);
       }
-      setEditing(null);
+      closeEditor();
       setForm(emptyPost);
     } catch {
       setError("Could not save the blog. Please try again.");
@@ -118,10 +125,10 @@ export default function App() {
         )
       )}
 
-      {editing !== null && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setEditing(null)}>
+      {editorOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && closeEditor()}>
           <form className="editor" onSubmit={savePost}>
-            <div className="editor-heading"><div><p>BLOG EDITOR</p><h2>{editing ? "Edit story" : "Create a story"}</h2></div><button type="button" onClick={() => setEditing(null)}>×</button></div>
+            <div className="editor-heading"><div><p>BLOG EDITOR</p><h2>{editing ? "Edit story" : "Create a story"}</h2></div><button type="button" onClick={closeEditor}>×</button></div>
             <div className="editor-row"><label>Title<input value={form.title} onChange={(e) => setForm({...form, title: e.target.value})} placeholder="Story title"/></label><label>Author<input value={form.author} onChange={(e) => setForm({...form, author: e.target.value})} placeholder="Your name"/></label></div>
             <div className="editor-row"><label>Category<select value={form.category} onChange={(e) => setForm({...form, category: e.target.value})}>{["Technology","Lifestyle","Culture","Business","Travel"].map((name) => <option key={name}>{name}</option>)}</select></label><label>Image URL<input value={form.image} onChange={(e) => setForm({...form, image: e.target.value})} placeholder="https://..."/></label></div>
             <label>Video URL<input value={form.video} onChange={(e) => setForm({...form, video: e.target.value})} placeholder="Optional video link"/></label>
