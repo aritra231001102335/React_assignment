@@ -11,3 +11,5 @@ create table if not exists public.blogs (
 );
 
 alter table public.blogs enable row level security;
+
+grant select, insert, update, delete on table public.blogs to service_role;
