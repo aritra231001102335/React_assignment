@@ -1,0 +1,26 @@
+{
+  "blogs": [
+    {
+      "id": "1",
+      "title": "The quiet power of building slowly",
+      "author": "Maya Chen",
+      "content": "The best products are rarely built in a rush. They emerge from careful observation, patient revisions, and teams willing to ask better questions. In a world obsessed with speed, a deliberate process can become a real advantage.",
+      "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
+      "video": "",
+      "category": "Technology",
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "A weekend guide to coastal towns",
+      "author": "Leo Martin",
+      "content": "Leave the motorway behind and follow the old road to the coast. Small harbours, family cafes, and salt-washed promenades make the journey feel wonderfully removed from the ordinary.",
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+      "video": "",
+      "category": "Travel",
+      "createdAt": "2026-12-03T10:00:00.000Z",
+      "updatedAt": "2026-12-06T13:50:46.089Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
