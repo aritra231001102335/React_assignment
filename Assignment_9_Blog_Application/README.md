@@ -1,16 +1,42 @@
-# React + Vite
+# Assignment 9: Blog Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React blog application with create, edit, delete, and search features.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install dependencies:
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Start the JSON Server API in one terminal:
 
-## Expanding the Oxlint configuration
+```bash
+npm run api
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Start the Vite app in another terminal:
+
+```bash
+npm run dev
+```
+
+The local API uses `db.json` at `http://localhost:3001/blogs`.
+
+## Deploy to Vercel
+
+The deployed app uses Vercel API routes and Supabase for persistent blog data.
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run the contents of [`supabase/schema.sql`](./supabase/schema.sql).
+3. Import this repository into Vercel.
+4. Set the project **Root Directory** to `Assignment_9_Blog_Application`. Vercel should detect Vite automatically; use `npm run build` and `dist` if prompted.
+5. In **Project Settings → Environment Variables**, add:
+   - `SUPABASE_URL`: the project URL from Supabase.
+   - `SUPABASE_SERVICE_ROLE_KEY`: the service-role key from Supabase.
+6. Redeploy the Vercel project.
+
+The frontend calls `/api/blogs` on the same Vercel deployment, so no `VITE_BLOG_API_URL` setting is needed in Vercel. Keep the Supabase service-role key server-side: do not rename it to a `VITE_` variable or expose it in browser code.
+
+The API is available at `/api/blogs`. The JSON Server and `db.json` are for local development only.

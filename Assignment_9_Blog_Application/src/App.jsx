@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
-const API = import.meta.env.VITE_BLOG_API_URL || "http://localhost:3001/blogs";
+const API = import.meta.env.VITE_BLOG_API_URL
+  || (import.meta.env.DEV ? "http://localhost:3001/blogs" : "/api/blogs");
 const emptyPost = { title: "", author: "", content: "", image: "", video: "", category: "Technology" };
 
 export default function App() {
