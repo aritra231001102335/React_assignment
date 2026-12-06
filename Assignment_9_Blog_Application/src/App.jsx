@@ -22,7 +22,9 @@ export default function App() {
       const { data } = await axios.get(API);
       setBlogs(data);
     } catch {
-      setError("Could not load blogs. Make sure JSON Server is running on port 3001.");
+      setError(import.meta.env.DEV
+        ? "Could not load blogs. Make sure JSON Server is running on port 3001."
+        : "Could not load blogs. Please try again later.");
     } finally {
       setLoading(false);
     }

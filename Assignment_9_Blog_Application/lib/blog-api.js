@@ -70,9 +70,11 @@ export async function requestBlogs({ method = "GET", query = {}, body, prefer } 
 
   const headers = {
     apikey: serviceRoleKey,
-    Authorization: `Bearer ${serviceRoleKey}`,
     "Content-Type": "application/json",
   };
+  if (!serviceRoleKey.startsWith("sb_secret_")) {
+    headers.Authorization = `Bearer ${serviceRoleKey}`;
+  }
   if (prefer) headers.Prefer = prefer;
 
   const response = await fetch(endpoint, {

@@ -24,11 +24,11 @@ function createResponse() {
   };
 }
 
-function setSupabaseEnvironment(context) {
+function setSupabaseEnvironment(context, key = "test-service-key") {
   const originalUrl = process.env.SUPABASE_URL;
   const originalKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   process.env.SUPABASE_URL = "https://example.supabase.co";
-  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-service-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = key;
 
   context.after(() => {
     if (originalUrl === undefined) delete process.env.SUPABASE_URL;
@@ -41,14 +41,16 @@ function setSupabaseEnvironment(context) {
 test("GET /api/blogs maps database rows to the app's blog shape", async (context) => {
   const originalFetch = globalThis.fetch;
   let requestedUrl;
+  let requestOptions;
 
   context.after(() => {
     globalThis.fetch = originalFetch;
   });
 
-  setSupabaseEnvironment(context);
-  globalThis.fetch = async (url) => {
+  setSupabaseEnvironment(context, "sb_secret_test");
+  globalThis.fetch = async (url, options) => {
     requestedUrl = new URL(url);
+    requestOptions = options;
     return {
       ok: true,
       text: async () => JSON.stringify([{
@@ -71,6 +73,8 @@ test("GET /api/blogs maps database rows to the app's blog shape", async (context
   assert.equal(response.statusCode, 200);
   assert.equal(requestedUrl.pathname, "/rest/v1/blogs");
   assert.equal(requestedUrl.searchParams.get("order"), "created_at.desc");
+  assert.equal(requestOptions.headers.apikey, "sb_secret_test");
+  assert.equal(requestOptions.headers.Authorization, undefined);
   assert.deepEqual(response.payload[0], {
     id: "blog-id",
     title: "Test post",
