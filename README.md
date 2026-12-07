@@ -1,6 +1,6 @@
 # React Assignments
 
-Seven independent React + Vite projects. Install Node.js LTS first, then use Node.js/npm from PowerShell or the VS Code terminal. VS Code and a modern browser are recommended.
+Thirteen independent React + Vite projects. Install Node.js LTS first, then use Node.js/npm from PowerShell or the VS Code terminal. VS Code and a modern browser are recommended.
 
 ## Run a project
 
@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Replace the folder name with any of the other six project names below. Open the local URL printed by Vite. Stop it with `Ctrl+C` before starting another project.
+Replace the folder name with any project folder below. Open the local URL printed by Vite. Stop it with `Ctrl+C` before starting another project.
 
 ## Projects
 
@@ -23,8 +23,16 @@ Replace the folder name with any of the other six project names below. Open the 
 5. `Assignment_5_Shopping_Cart` — Context + `useReducer` cart, quantities, coupon, 18% GST, and total.
 6. `Assignment_6_Task_Manager` — React Router dashboard, create/view/update/complete/delete flows, priority/category/status filters, dynamic task URLs, and a basic session-protected route.
 7. `Assignment_7_Authentication` — Assignment 6's protected task routes combined with required username/password validation, password-strength feedback, remember-device storage, simulated token, and logout.
+8. `Assignment_8_Expense_Tracker` — expense tracking dashboard.
+9. `Assignment_9_Blog_Application` — blog application with post management.
+10. `Assignment_10_Movie_Search` — movie search application.
+11. `Assignment_11_React_Dashboard` — React data dashboard.
+12. `Assignment_12_Ecommerce` — Redux Toolkit storefront with normalized API products, filters, persistent cart, demo authentication, checkout, and order history.
+13. `Assignment_13_Attendance` — Redux Toolkit student roster, attendance entry, reports, threshold alerts, charts, and CSV export.
 
 Assignments 6 and 7 include `react-router-dom` in their package dependencies. Run `npm install` inside each project before `npm run dev`.
+
+Assignments 12 and 13 are independent Git-ready projects. For Vercel, import this repository twice and choose the matching assignment folder as each project's **Root Directory**. Both use `npm run build` and output to `dist`; setup notes are in each project's README.
 
 ## Weather API key (Assignment 4)
 
